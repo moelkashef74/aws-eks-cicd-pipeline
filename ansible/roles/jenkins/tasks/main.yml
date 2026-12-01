@@ -1,0 +1,8 @@
+#SPDX-License-Identifier: MIT-0
+---
+# tasks file for jenkins
+- import_tasks: prerequisites.yml
+- import_tasks: docker.yml
+- import_tasks: jenkins.yml
+- import_tasks: kubectl.yml
+- import_tasks: aws-cli.yml
