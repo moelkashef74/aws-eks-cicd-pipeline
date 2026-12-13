@@ -1,0 +1,46 @@
+---
+- name: Update apt cache
+  ansible.builtin.apt:
+    update_cache: true
+  become: true
+
+- name: Install unzip package
+  ansible.builtin.apt:
+    name: unzip
+    state: present
+  become: true
+
+- name: download the installation file
+  ansible.builtin.get_url: 
+    url: https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip
+    dest: /tmp/awscliv2.zip
+  become: true
+
+- name: unzip the installation file
+  ansible.builtin.unarchive:
+    src: /tmp/awscliv2.zip
+    dest: /tmp/
+    remote_src: yes
+  become: true
+
+- name: install awscli
+  ansible.builtin.command: /tmp/aws/install --update
+  become: true
+
+- name: check awscli version
+  ansible.builtin.command: aws --version
+  register: awscli_version
+  changed_when: false
+
+- name: clean up installation files
+  ansible.builtin.file:
+    path: /tmp/awscliv2.zip
+    state: absent
+  become: true
+
+- name: clean up installation directory
+  ansible.builtin.file:
+    path: /tmp/aws
+    state: absent
+  become: true
+

@@ -1,0 +1,47 @@
+---
+
+- name: creating keyrings directory
+  ansible.builtin.file:
+    path: /etc/apt/keyrings
+    state: directory
+  become: true
+
+- name: Download Jenkins GPG key
+  ansible.builtin.get_url:
+    url: https://pkg.jenkins.io/debian-stable/jenkins.io-2026.key
+    dest: /etc/apt/keyrings/jenkins-keyring.asc
+    mode: "0644"
+  become: true
+
+- name: Add Jenkins repository
+  ansible.builtin.copy:
+    dest: /etc/apt/sources.list.d/jenkins.list
+    content: |
+      deb [signed-by=/etc/apt/keyrings/jenkins-keyring.asc] https://pkg.jenkins.io/debian-stable binary/
+    mode: "0644"
+
+- name: update apt cache
+  ansible.builtin.apt:
+    update_cache: true
+  become: true
+
+- name: Install required packages
+  ansible.builtin.apt:
+    name:
+      - fontconfig
+      - openjdk-21-jre
+    state: present
+  become: true
+
+- name: installing jenkins
+  ansible.builtin.apt:
+    name: jenkins
+    state: present
+  become: true
+
+- name: ensure jenkins is enabled and started
+  ansible.builtin.systemd:
+    name: jenkins
+    enabled: true
+    state: started
+  become: true

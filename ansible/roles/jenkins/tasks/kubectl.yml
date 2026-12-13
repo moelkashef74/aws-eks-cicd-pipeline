@@ -1,0 +1,18 @@
+---
+- name: install coreutils if not present
+  ansible.builtin.apt:
+    name: coreutils
+    state: present
+  become: true
+
+- name: download kubectl binary
+  ansible.builtin.get_url:
+    url: https://dl.k8s.io/release/v1.37.4/bin/linux/amd64/kubectl
+    dest: /usr/local/bin/kubectl
+    mode: '0755'
+    checksum: "sha256:{{ lookup('url', 'https://dl.k8s.io/release/v1.37.4/bin/linux/amd64/kubectl.sha256') | trim }}"
+  become: true
+
+- name: configure kubectl
+  ansible.builtin.command: aws eks --region us-east-1 update-kubeconfig --name my-eks-cluster
+  become: true
