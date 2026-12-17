@@ -44,28 +44,25 @@ resource "aws_iam_role_policy" "jenkins_role" {
         Resource = "*"
       },
       {
+        Effect   = "Allow"
+        Action   = ["eks:DescribeCluster"]
+        Resource = var.cluster_arn
+      },
+      {
         Effect = "Allow"
         Action = [
           "ecr:BatchCheckLayerAvailability",
           "ecr:CompleteLayerUpload",
           "ecr:InitiateLayerUpload",
           "ecr:PutImage",
-          "ecr:UploadLayerPart"
+          "ecr:UploadLayerPart",
+          "ecr:GetDownloadUrlForLayer",
+          "ecr:BatchGetImage"
+          
         ]
-        Resource = var.repository_arn
-      },
-      {
-        Effect = "Allow"
-        Action = [
-          "eks:DescribeCluster",
-          "eks:ListClusters",
-          "eks:ListNodegroups",
-          "eks:DescribeNodegroup",
-          "eks:ListAccessEntries"
-        ]
-        Resource = "*"
+        Resource = "${var.repository_arn}"
       }
-
+      
     ]
   })
 }

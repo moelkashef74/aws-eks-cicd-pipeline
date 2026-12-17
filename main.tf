@@ -28,6 +28,7 @@ module "jenkins" {
   my_ip                    = var.my_ip
   public_subnet_ids        = module.networking.public_subnet_ids
   cluster_name             = module.eks.cluster_name
+  cluster_arn              = module.eks.cluster_arn
   repository_arn           = module.eks.repository_arn
 }
 
@@ -45,4 +46,7 @@ output "repository_url" {
 
 output "jenkins_ec2_ip" {
   value = module.jenkins.jenkins_ec2_ip
+}
+output "repository_arn" {
+  value = module.eks.repository_arn
 }
