@@ -38,10 +38,15 @@ spec:
         - configMapRef:
             name: mysql-config
         env:
-          - name: MYSQL_ROOT_PASSWORD
+          # - name: MYSQL_ROOT_PASSWORD
+          #   valueFrom:
+          #     secretKeyRef:
+          #       name: db-secret
+          #       key: MYSQL_ROOT_PASSWORD
+          - name: MYSQL_PASSWORD
             valueFrom:
               secretKeyRef:
                 name: db-secret
-                key: MYSQL_ROOT_PASSWORD
+                key: DB_PASSWORD
 
 

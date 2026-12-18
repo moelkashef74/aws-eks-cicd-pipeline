@@ -8,4 +8,4 @@ data:
   MYSQL_HOST: "db-0.db-headless-svc"
   MYSQL_PORT: "3306"
   MYSQL_DATABASE: "ivolve"
-  MYSQL_USERNAME: "mohamed"
+  MYSQL_USER: "mohamed"
