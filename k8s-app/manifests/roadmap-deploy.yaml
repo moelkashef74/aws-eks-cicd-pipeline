@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment 
+metadata: 
+  name: roadmap-deployment
+  labels:
+    category: devops
+    app: java
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      category: devops
+      app: java
+  template:
+    metadata:
+      name: roadmap-pod
+      labesl: 
+        category: devops
+        app: java
+    spec:
+      containers:
+      - name: roadmap
+        image: 654654522276.dkr.ecr.us-east-1.amazonaws.com/devops/roadmap:v1
+        ports:
+        - containerPort: 8080
+        resources:
+          requests:
+            cpu: "0.2"
+            memory: "1Gi"
+          limits: 
+            cpu: "0.5"
+            memory: "2Gi"
+    

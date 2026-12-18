@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: 
+  name: auth-deployment
+  labels:
+    category: devops
+    app: python
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      category: devops
+      app: python
+  template:
+    metadata:
+      name: auth-pod
+      labels:
+        category: devops
+        app: python
+    spec:
+      containers:
+        - name: auth
+          image: 654654522276.dkr.ecr.us-east-1.amazonaws.com/devops/auth:v1
+          ports:
+            - containerPort: 5000
+          resources:
+            requests:
+              memory: "1Gi"
+              cpu: "0.2"
+            limits:
+              memory: "2Gi"
+              cpu: "0.5"

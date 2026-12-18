@@ -1,0 +1,10 @@
+apiVersion: v1 
+kind: ConfigMap 
+metadata: 
+  name: frontend-config
+  labels: 
+    app: frontend
+data:
+  AUTH_SERVICE_URL: ""
+  ROADMAP_SERVICE_URL: ""
+  

@@ -36,8 +36,8 @@ variable "cluster_arn" {
   description = "ARN of the EKS cluster"
   type        = string
 }
-variable "repository_arn" {
-  description = "ARN of the ECR repository"
-  type        = string
+variable "repository_arns" {
+  description = "ARNs of the ECR repositories Jenkins can access"
+  type        = list(string)
 }
 

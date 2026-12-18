@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend-deployment
+  labels: 
+    category: devops
+    app: nodejs
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      category: devops
+      app: nodejs
+  template:
+    metadata:
+      name: frontend-pod
+      labels:
+        category: devops
+        app: nodejs
+    spec:
+      containers:
+      - name: frontend
+        image: 654654522276.dkr.ecr.us-east-1.amazonaws.com/devops/frontend:v1
+        ports:
+          - containerPort: 3000
+        resources:
+          requests:
+            cpu: "0.2"
+            memory: "1Gi"
+          limits:
+            cpu: "0.5"
+            memory: "2Gi"
+        envFrom:
+          - configMapRef:
+              name: frontend-config

@@ -1,7 +1,8 @@
 resource "aws_ecr_repository" "main" {
 
-  name = var.ecr_repository_name
-  
+  count = 3
+  name = var.ecr_repository_name[count.index]
+
   image_scanning_configuration {
     scan_on_push = true
   }

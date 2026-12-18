@@ -46,7 +46,7 @@ variable "worker_max_unavailable" {
 }
 variable "ecr_repository_name" {
   description = "name of the ECR repository"
-  type        = string
+  type        = list(string)
 }
 variable "kubernetes_version" {
   description = "version of Kubernetes to use"

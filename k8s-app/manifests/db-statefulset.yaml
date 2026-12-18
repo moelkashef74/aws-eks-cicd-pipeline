@@ -1,0 +1,57 @@
+apiVersion: apps/v1
+kind: StatefulSet 
+metadata: 
+  name: db
+  labels:
+    category: devops
+    app: mysql
+spec: 
+  serviceName: db-headless-svc
+  replicas: 3
+  selector:
+    matchLabels:
+      category: devops
+      app: mysql
+  template:
+    metadata:
+      name: db 
+      labels:
+        category: devops
+        app: mysql
+    spec:
+      containers:
+      - name: mysql
+        image: mysql
+        ports:
+        - containerPort: 3306
+        resources:
+          requests:
+            cpu: "0.5"
+            memory: "1Gi"
+          limits:
+            cpu: "1"
+            memory: "2Gi"
+        volumeMounts:
+          - mountPath: /var/lib/mysql
+            name: db-claim
+        envFrom:
+        - configMapRef:
+            name: db-config
+        env:
+          - name: DB_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                key: DB_PASSWORD
+        
+  volumeClaimTemplates:
+  - metadata:
+      name: db-claim 
+    spec:
+      accessModes:
+      - ReadWriteOnce
+      storageClassName: "devops-sc"
+      resources:
+        requests:
+          storage: "3Gi"
+
+
