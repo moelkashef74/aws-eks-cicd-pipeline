@@ -6,7 +6,7 @@ metadata:
     category: devops
     app: python
 spec:
-  replicas: 3
+  replicas: 1
   selector:
     matchLabels:
       category: devops
@@ -25,7 +25,7 @@ spec:
             - containerPort: 5000
           resources:
             requests:
-              memory: "500Mi"
+              memory: "300Mi"
               cpu: "0.1"
             limits:
               memory: "2Gi"
@@ -33,3 +33,9 @@ spec:
           envFrom:
             - configMapRef:
                 name: auth-config
+          env:
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: db-secret
+                  key: DB_PASSWORD 

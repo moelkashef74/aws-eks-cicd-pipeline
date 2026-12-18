@@ -38,21 +38,10 @@ spec:
         - configMapRef:
             name: mysql-config
         env:
-          - name: MYSQL_PASSWORD
+          - name: MYSQL_ROOT_PASSWORD
             valueFrom:
               secretKeyRef:
                 name: db-secret
-                key: MYSQL_PASSWORD
-        
-  volumeClaimTemplates:
-  - metadata:
-      name: db-claim 
-    spec:
-      accessModes:
-      - ReadWriteOnce
-      storageClassName: "devops-sc"
-      resources:
-        requests:
-          storage: "3Gi"
+                key: MYSQL_ROOT_PASSWORD
 
 
