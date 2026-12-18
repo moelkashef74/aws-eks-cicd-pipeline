@@ -5,6 +5,5 @@ metadata:
   labels: 
     app: frontend
 data:
-  AUTH_SERVICE_URL: ""
-  ROADMAP_SERVICE_URL: ""
-  
+  AUTH_SERVICE_URL: "http://auth-svc:5000"
+  ROADMAP_SERVICE_URL: "http://roadmap-svc:8080"
