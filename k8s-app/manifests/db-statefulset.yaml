@@ -26,8 +26,8 @@ spec:
         - containerPort: 3306
         resources:
           requests:
-            cpu: "0.5"
-            memory: "1Gi"
+            cpu: "0.1"
+            memory: "500Mi"
           limits:
             cpu: "1"
             memory: "2Gi"
@@ -36,12 +36,13 @@ spec:
             name: db-claim
         envFrom:
         - configMapRef:
-            name: db-config
+            name: mysql-config
         env:
-          - name: DB_PASSWORD
+          - name: MYSQL_PASSWORD
             valueFrom:
               secretKeyRef:
-                key: DB_PASSWORD
+                name: db-secret
+                key: MYSQL_PASSWORD
         
   volumeClaimTemplates:
   - metadata:
