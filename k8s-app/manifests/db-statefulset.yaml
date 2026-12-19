@@ -1,20 +1,20 @@
 apiVersion: apps/v1
-kind: StatefulSet 
-metadata: 
+kind: StatefulSet
+metadata:
   name: db
   labels:
     category: devops
     app: mysql
-spec: 
+spec:
   serviceName: db-headless-svc
-  replicas: 3
+  replicas: 1
   selector:
     matchLabels:
       category: devops
       app: mysql
   template:
     metadata:
-      name: db 
+      name: db
       labels:
         category: devops
         app: mysql
@@ -30,10 +30,10 @@ spec:
             memory: "500Mi"
           limits:
             cpu: "1"
-            memory: "2Gi"
+            memory: "1Gi"
         volumeMounts:
           - mountPath: /var/lib/mysql
-            name: db-claim
+            name: db-volume
         envFrom:
         - configMapRef:
             name: mysql-config
@@ -48,5 +48,8 @@ spec:
               secretKeyRef:
                 name: db-secret
                 key: DB_PASSWORD
-
-
+      volumes:
+      - name: db-volume
+        hostPath:
+          path: /mnt/mysql
+          type: DirectoryOrCreate

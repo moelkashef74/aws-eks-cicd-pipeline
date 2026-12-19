@@ -8,6 +8,8 @@ RUN npm ci --omet=dev
 
 COPY . .
 
+RUN npm test
+
 EXPOSE 3000
 
 CMD [ "npm", "start" ]

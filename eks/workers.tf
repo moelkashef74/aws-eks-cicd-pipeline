@@ -4,7 +4,7 @@ resource "aws_eks_node_group" "main" {
   node_role_arn   = aws_iam_role.eks_node_role.arn
   subnet_ids      = var.private_subnet_ids[*]
   ami_type        = "AL2023_x86_64_STANDARD"
-  instance_types  = ["t3.small"]
+  instance_types  = ["m7i-flex.large"]
 
   scaling_config {
     desired_size = var.worker_desired_capacity
