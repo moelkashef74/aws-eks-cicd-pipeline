@@ -94,4 +94,16 @@ pipeline {
             }
         }
     }
+    post {
+        always {
+            sh 'docker rmi $(docker images ls -q) || true'
+            sh 'docker logout'
+        }
+        success {
+            echo 'Pipeline completed successfully!'
+        }
+        failure {
+            echo 'Pipeline failed!'
+        }
+    }
 }
